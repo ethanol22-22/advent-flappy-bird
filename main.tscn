@@ -1,0 +1,98 @@
+[gd_scene format=4 uid="uid://dn88cowhh5pi2"]
+
+[ext_resource type="Script" uid="uid://buvnebdm7ge10" path="res://scripts/main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bfa3buax6e87x" path="res://icon.svg" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://c3nsmuca8gpvb" path="res://Celiling.svg" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://j06ltcu4ro2n" path="res://Player.tscn" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://bwr2wcfn2258a" path="res://Floor.svg" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://6yw7umbeumy5" path="res://Sky.svg" id="5_5vw27"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dtqjt"]
+texture = ExtResource("2_1bvp3")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kek77"]
+load_path = "res://.godot/imported/Tile.svg-586c4422f8a112771e37fa4243ba4cb4.ctex"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kne1u"]
+texture = SubResource("CompressedTexture2D_kek77")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e80uo"]
+texture = ExtResource("3_7mycd")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cxr5p"]
+texture = ExtResource("4_272bh")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tdg3f"]
+texture = ExtResource("5_5vw27")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_tdg3f"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_dtqjt")
+sources/1 = SubResource("TileSetAtlasSource_kne1u")
+sources/2 = SubResource("TileSetAtlasSource_e80uo")
+sources/3 = SubResource("TileSetAtlasSource_cxr5p")
+sources/4 = SubResource("TileSetAtlasSource_tdg3f")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g25r2"]
+size = Vector2(3000, 64)
+
+[node name="Main" type="Node" unique_id=1817923226]
+script = ExtResource("1_h2yge")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=547917739]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=212066657]
+position = Vector2(44, 0)
+tile_map_data = PackedByteArray("AAD7/wgAAwAAAAAAAAD7/wkAAwAAAAAAAAD8/wgAAwAAAAAAAAD8/wkAAwAAAAAAAAD9/wgAAwAAAAAAAAD9/wkAAwAAAAAAAAD+/wgAAwAAAAAAAAD+/wkAAwAAAAAAAAD//wgAAwAAAAAAAAD//wkAAwAAAAAAAAAAAAgAAwAAAAAAAAAAAAkAAwAAAAAAAAABAAgAAwAAAAAAAAABAAkAAwAAAAAAAAACAAgAAwAAAAAAAAACAAkAAwAAAAAAAAADAAgAAwAAAAAAAAADAAkAAwAAAAAAAAAEAAgAAwAAAAAAAAAEAAkAAwAAAAAAAAAFAAgAAwAAAAAAAAAFAAkAAwAAAAAAAAAGAAgAAwAAAAAAAAAGAAkAAwAAAAAAAAAHAAgAAwAAAAAAAAAHAAkAAwAAAAAAAAAIAAgAAwAAAAAAAAAIAAkAAwAAAAAAAAAJAAgAAwAAAAAAAAAJAAkAAwAAAAAAAAAKAAgAAwAAAAAAAAAKAAkAAwAAAAAAAAALAAgAAwAAAAAAAAALAAkAAwAAAAAAAAAMAAgAAwAAAAAAAAAMAAkAAwAAAAAAAAD7/wAAAgAAAAAAAAD7/wEAAgAAAAAAAAD8/wAAAgAAAAAAAAD8/wEAAgAAAAAAAAD9/wAAAgAAAAAAAAD9/wEAAgAAAAAAAAD+/wAAAgAAAAAAAAD+/wEAAgAAAAAAAAD//wAAAgAAAAAAAAD//wEAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAAEAAgAAAAAAAAABAAAAAgAAAAAAAAABAAEAAgAAAAAAAAACAAAAAgAAAAAAAAACAAEAAgAAAAAAAAADAAAAAgAAAAAAAAADAAEAAgAAAAAAAAAEAAAAAgAAAAAAAAAEAAEAAgAAAAAAAAAFAAAAAgAAAAAAAAAFAAEAAgAAAAAAAAAGAAAAAgAAAAAAAAAGAAEAAgAAAAAAAAAHAAAAAgAAAAAAAAAHAAEAAgAAAAAAAAAIAAAAAgAAAAAAAAAIAAEAAgAAAAAAAAAJAAAAAgAAAAAAAAAJAAEAAgAAAAAAAAAKAAAAAgAAAAAAAAAKAAEAAgAAAAAAAAALAAAAAgAAAAAAAAALAAEAAgAAAAAAAAAMAAAAAgAAAAAAAAAMAAEAAgAAAAAAAAD7/wIABAAAAAAAAAD7/wMABAAAAAAAAAD7/wQABAAAAAAAAAD7/wUABAAAAAAAAAD7/wYABAAAAAAAAAD7/wcABAAAAAAAAAD8/wIABAAAAAAAAAD8/wMABAAAAAAAAAD8/wQABAAAAAAAAAD8/wUABAAAAAAAAAD8/wYABAAAAAAAAAD8/wcABAAAAAAAAAD9/wIABAAAAAAAAAD9/wMABAAAAAAAAAD9/wQABAAAAAAAAAD9/wUABAAAAAAAAAD9/wYABAAAAAAAAAD9/wcABAAAAAAAAAD+/wIABAAAAAAAAAD+/wMABAAAAAAAAAD+/wQABAAAAAAAAAD+/wUABAAAAAAAAAD+/wYABAAAAAAAAAD+/wcABAAAAAAAAAD//wIABAAAAAAAAAD//wMABAAAAAAAAAD//wQABAAAAAAAAAD//wUABAAAAAAAAAD//wYABAAAAAAAAAD//wcABAAAAAAAAAAAAAIABAAAAAAAAAAAAAMABAAAAAAAAAAAAAQABAAAAAAAAAAAAAUABAAAAAAAAAAAAAYABAAAAAAAAAAAAAcABAAAAAAAAAABAAIABAAAAAAAAAABAAMABAAAAAAAAAABAAQABAAAAAAAAAABAAUABAAAAAAAAAABAAYABAAAAAAAAAABAAcABAAAAAAAAAACAAIABAAAAAAAAAACAAMABAAAAAAAAAACAAQABAAAAAAAAAACAAUABAAAAAAAAAACAAYABAAAAAAAAAACAAcABAAAAAAAAAADAAIABAAAAAAAAAADAAMABAAAAAAAAAADAAQABAAAAAAAAAADAAUABAAAAAAAAAADAAYABAAAAAAAAAADAAcABAAAAAAAAAAEAAIABAAAAAAAAAAEAAMABAAAAAAAAAAEAAQABAAAAAAAAAAEAAUABAAAAAAAAAAEAAYABAAAAAAAAAAEAAcABAAAAAAAAAAFAAIABAAAAAAAAAAFAAMABAAAAAAAAAAFAAQABAAAAAAAAAAFAAUABAAAAAAAAAAFAAYABAAAAAAAAAAFAAcABAAAAAAAAAAGAAIABAAAAAAAAAAGAAMABAAAAAAAAAAGAAQABAAAAAAAAAAGAAUABAAAAAAAAAAGAAYABAAAAAAAAAAGAAcABAAAAAAAAAAHAAIABAAAAAAAAAAHAAMABAAAAAAAAAAHAAQABAAAAAAAAAAHAAUABAAAAAAAAAAHAAYABAAAAAAAAAAHAAcABAAAAAAAAAAIAAIABAAAAAAAAAAIAAMABAAAAAAAAAAIAAQABAAAAAAAAAAIAAUABAAAAAAAAAAIAAYABAAAAAAAAAAIAAcABAAAAAAAAAAJAAIABAAAAAAAAAAJAAMABAAAAAAAAAAJAAQABAAAAAAAAAAJAAUABAAAAAAAAAAJAAYABAAAAAAAAAAJAAcABAAAAAAAAAAKAAIABAAAAAAAAAAKAAMABAAAAAAAAAAKAAQABAAAAAAAAAAKAAUABAAAAAAAAAAKAAYABAAAAAAAAAAKAAcABAAAAAAAAAALAAIABAAAAAAAAAALAAMABAAAAAAAAAALAAQABAAAAAAAAAALAAUABAAAAAAAAAALAAYABAAAAAAAAAALAAcABAAAAAAAAAAMAAIABAAAAAAAAAAMAAMABAAAAAAAAAAMAAQABAAAAAAAAAAMAAUABAAAAAAAAAAMAAYABAAAAAAAAAAMAAcABAAAAAAAAAA=")
+tile_set = SubResource("TileSet_tdg3f")
+
+[node name="Player" parent="." unique_id=1787146204 instance=ExtResource("3_lquwl")]
+position = Vector2(0, 320)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=864444073]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=100409713]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_g25r2")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=341855764]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_g25r2")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=829479012]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=527009831]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1406248584]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "press space to jump!"
+horizontal_alignment = 1
+vertical_alignment = 1
